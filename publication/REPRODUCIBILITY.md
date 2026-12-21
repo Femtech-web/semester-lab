@@ -17,7 +17,15 @@ For anyone who wants to check or rerun the findings without the author's credent
 
 Restore the recorded results afterwards with `git checkout results/`.
 
-**CoinGecko plan:** the original run used an Analyst key. The fetch relies on `market_chart/range` with `interval=daily` and on onchain OHLCV paged with `before_timestamp`; whether a free Demo key is enough wasn't tested.
+**Which CoinGecko plan you need** (per CoinGecko's [pricing](https://www.coingecko.com/en/api/pricing) and [Demo API docs](https://docs.coingecko.com/demo/reference/coins-id-market-chart-range.md)):
+
+| Your key | What you can reproduce |
+|---|---|
+| None | Devnet verification (27 checks) and snippets 1, 2, 3, 6 |
+| Free **Demo** key (set `COINGECKO_API_PLAN=demo`) | Live checks (`npm run live`) and snippets 4 and 5. **Not** the historical window: Demo coin history only reaches back 365 days and pool OHLCV 6 months, and the window starts 21 Dec 2025 |
+| Paid plan, **Analyst or above** (used here) | Everything, including the full historical window and the pool-vs-redemption comparison |
+
+Lower paid tiers have deeper coin history than Demo but, like Demo, only 6 months of pool OHLCV. That wasn't tested here.
 
 **Devnet:** Semester Escrow accepts any classic SPL Token mint. The deployed Semester app only displays plans in Semester's own test USDC, so plans made with your mint are verifiable on the explorer (or with `decodeSchedule`, as `src/08-verify-devnet.ts` does) but won't render in the app.
 
@@ -49,7 +57,7 @@ After `npm run analyze`, the precomputed columns are `coinRatioVsRedemptionPct` 
 
 ## Reproducing the 17-week reconciliation by hand
 
-1. Slice = 100 / 1.250548 − 100 / 1.317876 = 4.0851 JitoSOL (live rate: `results/live.json → live.jitoPool.rate`).
+1. Slice = 100 / 1.250548 − 100 / 1.317876 = 4.0853 JitoSOL (unrounded 4.085289) (live rate: `results/live.json → live.jitoPool.rate`).
 2. Weekly = ceil(25,000 / 1,382.53 × 10⁶) / 10⁶ = 18.082791 USDC.
 3. 17 × 18.082791 = 307.407447 ≤ 307.915730 (Jupiter's guaranteed minimum, `results/live.json → singleHarvest.check`) < 18 × 18.082791 = 325.490238.
 

@@ -52,7 +52,7 @@ All figures are in `data-manifest.json → findings`, which is identical to `dat
 | On-time semester coverage | from 6/17 to 17/17 depending on source and saving (see the handoff, Finding 4) | hypothetical position | chart 6 dataset |
 | Onchain pool vs redemption | −0.24% to +0.29% on all 365 days; median −0.08% | historical | chart 4 dataset |
 | Aggregated coin-price ratio | below 1.10 SOL on 58 days (2 Jan – 26 Jun 2026), lowest 22.3% under redemption (26 Jun) | historical | chart 4 dataset |
-| Live single harvest | slice 4.0851 JitoSOL → accept 17 weeks; 307.915730 USDC guaranteed; weekly 18.082791 | unexecuted live quote | `data/results/live.json` |
+| Live single harvest | slice 4.0853 JitoSOL → accept 17 weeks; 307.915730 USDC guaranteed; weekly 18.082791 | unexecuted live quote | `data/results/live.json` |
 | Kamino year of interest | 516.65 USDC → 17 weeks funded, 209.24 left with the donor | historical, hypothetical position | `data/results/live.json` |
 | Execution curve | $300K 0.16%, $1M 0.55%, $3M no route, $10M 94.8% | unexecuted live quote | chart 7 dataset |
 | Native staking | 2.81 SOL reward; 0.067 SOL withdrawable without unstaking | live mainnet read | `data/results/native-staking.json` |

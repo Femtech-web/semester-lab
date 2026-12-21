@@ -70,7 +70,7 @@ npm ci
 npm run verify:devnet
 ```
 
-**2. Reproduce the historical results: needs your own CoinGecko API key.** Jito and Kamino need no key.
+**2. Reproduce the historical results: needs your own paid CoinGecko API key** (see the plan table below). Jito and Kamino need no key.
 
 ```bash
 cp .env.example .env              # add COINGECKO_API_KEY
@@ -79,6 +79,16 @@ npm run analyze                   # results/historical.json, daily.csv, harvest-
 npm run compare                   # byte-for-byte check against the recorded run (data/expected.json)
 npm run charts                    # regenerate the eight SVG charts
 ```
+
+**Which CoinGecko plan you need** (per CoinGecko's [pricing](https://www.coingecko.com/en/api/pricing) and [Demo API docs](https://docs.coingecko.com/demo/reference/coins-id-market-chart-range.md)):
+
+| Your key | What you can reproduce |
+|---|---|
+| None | Devnet verification (27 checks) and snippets 1, 2, 3, 6 |
+| Free **Demo** key (set `COINGECKO_API_PLAN=demo`) | Live checks (`npm run live`) and snippets 4 and 5. **Not** the historical window: Demo coin history only reaches back 365 days and pool OHLCV 6 months, and the window starts 21 Dec 2025 |
+| Paid plan, **Analyst or above** (used here) | Everything, including the full historical window and the pool-vs-redemption comparison |
+
+Lower paid tiers have deeper coin history than Demo but, like Demo, only 6 months of pool OHLCV. That wasn't tested here.
 
 **3. Run the code examples.** Snippets 1, 2, 3 and 6 need no keys; 4 and 5 need `.env`.
 

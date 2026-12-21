@@ -1,7 +1,7 @@
 // Step 1: freeze every historical input with its source and fetch time. Later steps read only these files.
 // Run: node --env-file=.env --import tsx src/01-fetch.ts
 import path from "node:path";
-import { INPUTS, KAMINO_MAIN_MARKET, KAMINO_USDC_RESERVE, RAW, coingecko, frozen, writeJson } from "./lib.ts";
+import { COINGECKO_BASE, INPUTS, KAMINO_MAIN_MARKET, KAMINO_USDC_RESERVE, RAW, coingecko, frozen, writeJson } from "./lib.ts";
 
 const from = Date.parse(`${INPUTS.windowStart}T00:00:00Z`) / 1000 - 86_400;
 const to = Date.parse(`${INPUTS.windowEnd}T00:00:00Z`) / 1000 + 2 * 86_400;
@@ -18,7 +18,7 @@ writeJson(path.join(RAW, "kamino-usdc-reserve-history.json"), frozen(`GET ${kUrl
 // CoinGecko: daily SOL and JitoSOL in USD, and USDC in naira, over the same window.
 for (const [file, id, vs] of [["coingecko-solana-usd.json", "solana", "usd"], ["coingecko-jitosol-usd.json", "jito-staked-sol", "usd"], ["coingecko-usdc-usd.json", "usd-coin", "usd"], ["coingecko-usdc-ngn.json", "usd-coin", "ngn"]] as const) {
   const q = `/coins/${id}/market_chart/range?vs_currency=${vs}&from=${from}&to=${to}&interval=daily`;
-  writeJson(path.join(RAW, file), frozen(`GET https://pro-api.coingecko.com/api/v3${q}`, await coingecko(q)));
+  writeJson(path.join(RAW, file), frozen(`GET ${COINGECKO_BASE}${q}`, await coingecko(q)));
 }
 // CoinGecko onchain OHLCV for the deepest JitoSOL/SOL pool (Orca), priced in SOL: the market's own JitoSOL/SOL rate.
 const ORCA_JITOSOL_SOL = "Hp53XEtt4S8SvPCXarsLSdGfZBuUr5mMmZmX2DRNXQKp";
@@ -30,5 +30,5 @@ for (let before = to; before > from; ) {
   ohlcv.push(...page);
   before = Math.min(...page.map((c) => c[0]));
 }
-writeJson(path.join(RAW, "coingecko-onchain-ohlcv-jitosol-sol.json"), frozen(`GET https://pro-api.coingecko.com/api/v3/onchain/networks/solana/pools/${ORCA_JITOSOL_SOL}/ohlcv/day?currency=token&token=base (paged by before_timestamp)`, { pool: ORCA_JITOSOL_SOL, quote: "SOL", ohlcv_list: ohlcv.sort((a, b) => a[0] - b[0]) }));
+writeJson(path.join(RAW, "coingecko-onchain-ohlcv-jitosol-sol.json"), frozen(`GET ${COINGECKO_BASE}/onchain/networks/solana/pools/${ORCA_JITOSOL_SOL}/ohlcv/day?currency=token&token=base (paged by before_timestamp)`, { pool: ORCA_JITOSOL_SOL, quote: "SOL", ohlcv_list: ohlcv.sort((a, b) => a[0] - b[0]) }));
 console.log("frozen inputs written to data/raw/");

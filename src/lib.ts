@@ -57,11 +57,27 @@ export function readCsv(f: string): Record<string, unknown>[] {
 /** A frozen input: the response plus where and when it came from (never the API key). */
 export const frozen = (source: string, response: unknown, request?: unknown) => ({ source, request, fetchedAt: new Date().toISOString(), response });
 
+// COINGECKO_API_PLAN=demo sends a free Demo key to the Demo API; anything else uses the Pro API (the original run used Analyst).
+const DEMO = (process.env.COINGECKO_API_PLAN ?? "").toLowerCase() === "demo";
+export const COINGECKO_BASE = DEMO ? "https://api.coingecko.com/api/v3" : "https://pro-api.coingecko.com/api/v3";
+const PLAN_HINT = "The free Demo plan covers only the past 365 days of coin prices and 6 months of pool OHLCV, so the 2025-12-21 → 2026-12-20 window needs a paid plan (Analyst or above); see the README.";
+
+/** A fetch for the vendored CoinGecko client (which targets the Pro API): with a Demo key, rewrites host and header. */
+export const coingeckoFetch: typeof fetch = DEMO
+  ? (input, init) => {
+      const headers = new Headers(init?.headers);
+      const key = headers.get("x-cg-pro-api-key");
+      headers.delete("x-cg-pro-api-key");
+      if (key) headers.set("x-cg-demo-api-key", key);
+      return fetch(String(input).replace("https://pro-api.coingecko.com", "https://api.coingecko.com"), { ...init, headers });
+    }
+  : fetch;
+
 export async function coingecko(pathAndQuery: string) {
   const key = process.env.COINGECKO_API_KEY;
   if (!key) throw new Error("COINGECKO_API_KEY missing: put your own key in .env and run with --env-file=.env");
-  const r = await fetch(`https://pro-api.coingecko.com/api/v3${pathAndQuery}`, { headers: { "x-cg-pro-api-key": key } });
-  if (!r.ok) throw new Error(`CoinGecko ${r.status} ${pathAndQuery}`);
+  const r = await fetch(`${COINGECKO_BASE}${pathAndQuery}`, { headers: { [DEMO ? "x-cg-demo-api-key" : "x-cg-pro-api-key"]: key } });
+  if (!r.ok) throw new Error(`CoinGecko ${r.status} ${pathAndQuery.split("?")[0]}: ${(await r.text()).slice(0, 200)}${DEMO ? `\n${PLAN_HINT}` : ""}`);
   return r.json();
 }
 

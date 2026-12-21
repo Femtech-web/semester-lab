@@ -3,9 +3,9 @@
 // Run: node --env-file=.env --import tsx src/03-live.ts
 import path from "node:path";
 import { CoinGecko, checkContribution, jupiterQuoter, marketCost, weeklyUsdcFor, USDC_MINT, type Check } from "../vendor/semester/semester-engine/index.ts";
-import { INPUTS, LABEL, MINTS, RESULTS, jitoPoolNow, readCsv, readJson, writeJson } from "./lib.ts";
+import { INPUTS, LABEL, MINTS, RESULTS, coingeckoFetch, jitoPoolNow, readCsv, readJson, writeJson } from "./lib.ts";
 
-const cg = new CoinGecko(process.env.COINGECKO_API_KEY!);
+const cg = new CoinGecko(process.env.COINGECKO_API_KEY!, coingeckoFetch);
 const quote = jupiterQuoter();
 const hist = readJson(path.join(RESULTS, "historical.json"));
 const at = new Date().toISOString();

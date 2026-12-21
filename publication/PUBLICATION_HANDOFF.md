@@ -135,7 +135,7 @@ Only months of saving ahead, from the steadier USDC source, covered a whole seme
 
 Live check: mainnet reads and Jupiter quotes, not executed. 21 Dec 2026, 00:07 UTC, slot 483,995,279.
 
-1. **The yield:** 100 / 1.250548 − 100 / 1.317876 (the live onchain rate) = **4.0851 JitoSOL**.
+1. **The yield:** 100 / 1.250548 − 100 / 1.317876 (the live onchain rate) = **4.0853 JitoSOL** (unrounded 4.085289).
 2. **The weekly cost:** ₦25,000 ÷ ₦1,382.53 per USDC, rounded up = **18.082791 USDC** a week.
 3. **Semester's unchanged check:** run on the slice (`holding` caps the sale at the slice), it returned **accept, 17 weeks**. Market cost 0.03%, selling 3.9600 JitoSOL via Meteora > BisonFi, guaranteed **307.915730 USDC**.
 4. **Why exactly 17:** 17 weeks cost 307.407447 USDC, which is covered. An 18th would need 325.490238 USDC, which isn't.

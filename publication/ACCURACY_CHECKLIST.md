@@ -22,7 +22,7 @@ Check every sentence of the article against this list. When unsure, use the labe
 ## Specific checks
 
 - [ ] **No modelled yield is described as money earned or harvested by us or by anyone.** "Harvest" in the devnet section means test USDC minted to stand in for a sale or withdrawal that wasn't executed.
-- [ ] **The 17 weeks are tied to the right numbers.** 4.0851 JitoSOL slice; 18.082791 USDC a week (₦25,000 at ₦1,382.53); 307.915730 USDC guaranteed; 17 weeks need 307.407447. Not $308.42, which is superseded.
+- [ ] **The 17 weeks are tied to the right numbers.** 4.0853 JitoSOL slice; 18.082791 USDC a week (₦25,000 at ₦1,382.53); 307.915730 USDC guaranteed; 17 weeks need 307.407447. Not $308.42, which is superseded.
 - [ ] **Annual totals use the final figures.** 25.49 / 27.66 weeks (monthly harvest); 17.77 / 28.46 (single harvest). Not 26.2 or 28.2.
 - [ ] **"Principal preserved" always names its unit.** The SOL position kept 100 SOL but lost 52.1% in dollars and 55% in naira. The USDC position kept its dollars but lost 5.65% in naira. Naira figures are nominal.
 - [ ] **Semester coverage is "on time".** A week counts only if funded before it started. The semesters are illustrative, not a university calendar.
