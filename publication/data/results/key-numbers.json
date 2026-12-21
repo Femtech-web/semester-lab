@@ -1,0 +1,491 @@
+{
+  "window": {
+    "value": "2025-12-21 to 2026-12-20",
+    "label": "historical observation",
+    "source": "results/historical.json"
+  },
+  "allowance": {
+    "value": "₦25,000 per week; 17-week semester",
+    "label": "model output from the inputs above",
+    "source": "src/lib.ts INPUTS"
+  },
+  "positions": {
+    "value": {
+      "jitosol": "100 SOL deposited into JitoSOL on 2025-12-21",
+      "kamino": "$12578.20 USDC (100 × SOL price that day) lent on Kamino's main market"
+    },
+    "label": "hypothetical position",
+    "source": "results/historical.json"
+  },
+  "jitoRedemptionRate": {
+    "value": {
+      "start": 1.250547553331048,
+      "end": 1.3176878109809878,
+      "growthInSolPct": 5.37,
+      "daysItFell": 0,
+      "daysUnchanged": 127
+    },
+    "label": "historical observation",
+    "source": "data/raw/jito-stake-pool-stats.json"
+  },
+  "kaminoUsdcReserve": {
+    "value": {
+      "usdcPerTokenStart": 1.1679903849138311,
+      "usdcPerTokenEnd": 1.2159655547934258,
+      "growthInUsdcPct": 4.11,
+      "supplyApyRangePct": {
+        "min": 1.16,
+        "max": 23.009,
+        "daysBelow1Pct": 0
+      }
+    },
+    "label": "historical observation",
+    "source": "data/raw/kamino-usdc-reserve-history.json"
+  },
+  "weeksFundedInAYear": {
+    "value": {
+      "weekly": {
+        "jitosolCapacity": 25.79,
+        "jitosolCompleteWeeks": 25,
+        "kaminoCapacity": 27.57,
+        "kaminoCompleteWeeks": 27
+      },
+      "monthly": {
+        "jitosolCapacity": 25.49,
+        "jitosolCompleteWeeks": 25,
+        "kaminoCapacity": 27.66,
+        "kaminoCompleteWeeks": 27
+      },
+      "quarterly": {
+        "jitosolCapacity": 24.26,
+        "jitosolCompleteWeeks": 24,
+        "kaminoCapacity": 27.76,
+        "kaminoCompleteWeeks": 27
+      },
+      "single": {
+        "jitosolCapacity": 17.77,
+        "jitosolCompleteWeeks": 17,
+        "kaminoCapacity": 28.46,
+        "kaminoCompleteWeeks": 28
+      }
+    },
+    "label": "hypothetical position; historical observation",
+    "source": "results/harvest-*.csv",
+    "note": "capacity = USDC ÷ weekly cost; complete weeks = only full weeks, remainder carried"
+  },
+  "monthlyRangeWeeks": {
+    "value": {
+      "jitosol": [
+        0.909,
+        3.267
+      ],
+      "kamino": [
+        0.566,
+        3.292
+      ]
+    },
+    "label": "historical observation",
+    "source": "charts/data/1-monthly-funding-capacity.csv",
+    "note": "first and last months are partial"
+  },
+  "principal": {
+    "value": {
+      "jitosol": {
+        "inSol": "100 → 100 (kept by construction)",
+        "usd": [
+          12578,
+          6026
+        ],
+        "usdChangePct": -52.09,
+        "peakToTroughUsd": {
+          "peak": {
+            "date": "2026-01-15",
+            "usd": 14651.08
+          },
+          "trough": {
+            "date": "2026-12-17",
+            "usd": 5416.54
+          },
+          "drawdownPct": -63
+        }
+      },
+      "kamino": {
+        "usd": "12578.20 → 12578.20",
+        "ngnChangePct": -5.65
+      },
+      "studentWeeksOfPrincipal": {
+        "jitosolStart": 734.4,
+        "jitosolEnd": 331.9
+      }
+    },
+    "label": "hypothetical position; historical observation",
+    "source": "charts/data/2-principal-value.csv"
+  },
+  "semesterOnTime": {
+    "value": {
+      "jitosol": {
+        "payAsYouGo": [
+          "Semester 1: 9/17",
+          "Semester 2: 7/17"
+        ],
+        "saveAhead": [
+          "Semester 1: 11/17",
+          "Semester 2: 14/17"
+        ]
+      },
+      "kamino": {
+        "payAsYouGo": [
+          "Semester 1: 6/17",
+          "Semester 2: 10/17"
+        ],
+        "saveAhead": [
+          "Semester 1: 7/17",
+          "Semester 2: 17/17"
+        ]
+      }
+    },
+    "label": "hypothetical position; historical observation",
+    "source": "charts/data/6-semester-availability.csv",
+    "note": "Harvest each Monday; fund the earliest unstarted semester week whenever a full week's USDC is available; a week is on time only if funded on or before its start. Pay-as-you-go opens the position one week before each semester; save-ahead opens it on the window start and keeps saving between semesters."
+  },
+  "marketVsRedemption": {
+    "value": {
+      "redemptionRateFellDays": 0,
+      "of": 364,
+      "dexPool": {
+        "source": "CoinGecko onchain OHLCV, Orca JitoSOL/SOL, daily close in SOL",
+        "days": 365,
+        "fellDays": 83,
+        "minPct": -0.24,
+        "maxPct": 0.286,
+        "medianPct": -0.078,
+        "daysBeyond0_5Pct": 0
+      },
+      "coinPriceRatio": {
+        "source": "CoinGecko /coins market_chart: jito-staked-sol ÷ solana",
+        "fellDays": 159,
+        "minPct": -22.304,
+        "maxPct": 0.365,
+        "daysBelowRatio1_10": 58,
+        "firstSuchDay": "2026-01-02",
+        "lastSuchDay": "2026-06-26"
+      }
+    },
+    "label": "historical observation",
+    "source": "charts/data/4a-market-vs-redemption-rate.csv"
+  },
+  "liveSingleHarvest": {
+    "value": {
+      "at": "2026-12-21T00:07:03.292Z",
+      "liveRate": 1.3178758227817509,
+      "slot": 483995266,
+      "sliceJitoSol": 4.0853,
+      "verdict": "accept",
+      "weeks": 17,
+      "wantedWeeks": 17,
+      "inputAmountJitoSol": 3.959987426,
+      "guaranteedUsdc": 307.91573,
+      "expectedUsdc": 309.463045,
+      "coingeckoValueUsd": 309.5593,
+      "marketCostPct": 0.0311,
+      "route": "Meteora > BisonFi",
+      "quoteSlot": 483995279,
+      "reasons": [
+        "Selling it returns $309.46 against a CoinGecko value of $309.56: a 0.03% market cost."
+      ],
+      "reconciliation": {
+        "weeklyUsdc": 18.082791,
+        "weeksTimesWeekly": 307.407447,
+        "guaranteedUsdc": 307.91573,
+        "nextWeekWouldNeed": 325.490238,
+        "jitoSolSold": 3.959987426,
+        "jitoSolLeftWithDonor": 0.12530125119660118
+      }
+    },
+    "label": "live mainnet read or quote (not executed)",
+    "source": "results/live.json"
+  },
+  "kaminoHarvest": {
+    "value": {
+      "interestUsdc": 516.65,
+      "capacityWeeks": 28.571,
+      "fundedInSemester": 17,
+      "leftoverUsdc": 209.24
+    },
+    "label": "historical observation",
+    "source": "results/live.json"
+  },
+  "executionLimit": {
+    "value": [
+      {
+        "usd": 300,
+        "marketCostPct": 0.034,
+        "route": "Meteora > BisonFi"
+      },
+      {
+        "usd": 3000,
+        "marketCostPct": 0.026,
+        "route": "Meteora DLMM > Scorch"
+      },
+      {
+        "usd": 30000,
+        "marketCostPct": 0.034,
+        "route": "Meteora DLMM > BisonFi"
+      },
+      {
+        "usd": 300000,
+        "marketCostPct": 0.159,
+        "route": "Whirlpool > BisonFi > Whirlpool"
+      },
+      {
+        "usd": 1000000,
+        "marketCostPct": 0.549,
+        "route": "Sanctum > WhaleStreet > Scorch"
+      },
+      {
+        "usd": 3000000,
+        "marketCostPct": null,
+        "route": null
+      },
+      {
+        "usd": 10000000,
+        "marketCostPct": 94.81,
+        "route": "Meteora > Scorch"
+      }
+    ],
+    "label": "live mainnet read or quote (not executed)",
+    "source": "results/live.json"
+  },
+  "negativeChecks": {
+    "value": {
+      "zeroYield": "Your tokens are worth about $0.00; one week is $18.08.",
+      "subWeek": "Your tokens are worth about $6.89; one week is $18.08.",
+      "subWeekYieldUsd": 6.89
+    },
+    "label": "live mainnet read or quote (not executed)",
+    "source": "results/live.json"
+  },
+  "nativeStaking": {
+    "value": [
+      {
+        "stake": "5J574PrxGzUv6eEprDgTsDiwVZrNuVGTfqxN1YKoPX1Y",
+        "lastEpochRewardSol": 2.812846401,
+        "withdrawableWithoutUnstakingSol": 0.066836938,
+        "delegatedSol": 22066.848161252
+      },
+      {
+        "stake": "8chsKgjQKeG4gNWHR2YSPamNks5sxZAzmByG3aJXZ3tW",
+        "lastEpochRewardSol": 3.02521231,
+        "withdrawableWithoutUnstakingSol": 0.035046494,
+        "delegatedSol": 22232.133535576
+      }
+    ],
+    "label": "live mainnet read or quote (not executed)",
+    "source": "results/native-staking.json",
+    "note": "Withdraw from an active stake account is limited to lamports − delegated stake − rent reserve (stake program process_withdraw)"
+  },
+  "devnet": {
+    "value": {
+      "plans": {
+        "jitosolSingleHarvest": {
+          "name": "Ada",
+          "schedule": "7GMJUjHHHGCmaJ5JxFv2J6quaocFnXVHWYfpG1t7ZUv4",
+          "link": "https://semester-eta.vercel.app/s/7GMJUjHHHGCmaJ5JxFv2J6quaocFnXVHWYfpG1t7ZUv4?p=eyJ2IjoxLCJuYW1lIjoiQWRhIiwiY3VycmVuY3kiOiJuZ24iLCJ3ZWVrbHlMb2NhbCI6MjUwMDAsInJhdGUiOjEzODIuNTMsIndlZWtzIjoxNywic3RhcnQiOjE3OTc4MTIxNjAsIndlZWtTZWNzIjo2MDQ4MDB9",
+          "weeksFunded": 17,
+          "fundedPattern": "11111111111111111",
+          "donorKeepsUncommittedUsdc": 0.508283,
+          "txs": [
+            "https://explorer.solana.com/tx/SvKeVBLSV1qXuWpu2t3QDHF7yoqcupyMQVv5CvC7EN4fimDSrSJzpF9cUYuHDbPh6KYFRPazkNhEh5RLtFynHUU?cluster=devnet",
+            "https://explorer.solana.com/tx/37htcPxPGrJdxYwAW8YjVe5YsJ3KHSc81bXf4qLDKLyc91Ni8Dio7Xu5MthHYcdC2Xo9t2g97LkfebNu1W4NVCjb?cluster=devnet",
+            "https://explorer.solana.com/tx/Na14PA9A2R5Kk1xTpmqW3Rw7d3x2Jbh2pT5Z5Xps2gzDDoJmLknSYGLQd1hRKA1vdkgEkdxC5bKdW716AjbPzBi?cluster=devnet",
+            "https://explorer.solana.com/tx/2zFTCxdevhw1sb4NCjjx6MrVwZ6dy3NHD6AKpbM9QQ2Ur9RkahaFAWTEoh8L9xJwzXNYfvQ1BmpjxxBz5HpVkPh8?cluster=devnet"
+          ]
+        },
+        "kaminoSingleHarvest": {
+          "name": "Chidi",
+          "schedule": "Em9RQucvbDx9fdywinFeRPR975TfenakVQ23ML7ZMNQ4",
+          "link": "https://semester-eta.vercel.app/s/Em9RQucvbDx9fdywinFeRPR975TfenakVQ23ML7ZMNQ4?p=eyJ2IjoxLCJuYW1lIjoiQ2hpZGkiLCJjdXJyZW5jeSI6Im5nbiIsIndlZWtseUxvY2FsIjoyNTAwMCwicmF0ZSI6MTM4Mi41Mywid2Vla3MiOjE3LCJzdGFydCI6MTc5NzgxMjE2MCwid2Vla1NlY3MiOjYwNDgwMH0",
+          "weeksFunded": 17,
+          "fundedPattern": "11111111111111111",
+          "donorKeepsUncommittedUsdc": 209.241863,
+          "txs": [
+            "https://explorer.solana.com/tx/2uqXHtoz5irDDQR5gSQp2LcbduLj8LKaqUHXam5MuHRjXZkAo77oicc3hiLN1aAMchz7eZSzphWJ4QgSgPewUP23?cluster=devnet",
+            "https://explorer.solana.com/tx/hoBV97c9n1zRBMT4M8p7SCeAvMBuG7d9dcEELPYSnPDnEDD4D2VgqqFmyWjydcsie8CbB4x8srEH6bQmZt6F3VA?cluster=devnet",
+            "https://explorer.solana.com/tx/239HHVepf6e8YnugyAKbNYuP1YNemyqxGKSMVvHy44pMhF3w7AVefmkzeipmrgwiuQ6Tm1S1oGdhyJ6HbJ3cEVQm?cluster=devnet",
+            "https://explorer.solana.com/tx/2iUbzP6zjBEF1d7YrGWix8i6TDcWQBSnGWDEsURrvZy2MMUTdpy81yFeCs55P9DvuubchwUir6AgaCE3Sr24EZui?cluster=devnet"
+          ]
+        },
+        "jitosolPayAsYouGoReplay": {
+          "name": "Tobi",
+          "schedule": "HdSu3xNVDjsZvu8yeQAdKAa4DgKGf8ZWt5JepCAhG3tS",
+          "link": "https://semester-eta.vercel.app/s/HdSu3xNVDjsZvu8yeQAdKAa4DgKGf8ZWt5JepCAhG3tS?p=eyJ2IjoxLCJuYW1lIjoiVG9iaSIsImN1cnJlbmN5IjoibmduIiwid2Vla2x5TG9jYWwiOjI1MDAwLCJyYXRlIjoxMzgyLjUzLCJ3ZWVrcyI6MTcsInN0YXJ0IjoxNzk3ODEyMTYwLCJ3ZWVrU2VjcyI6NjA0ODAwfQ",
+          "weeksFunded": 7,
+          "fundedPattern": "00101011010100100",
+          "donorKeepsUncommittedUsdc": 0,
+          "txs": [
+            "https://explorer.solana.com/tx/uFyjdEdQZp3jXWHBrLcb2xTupx7peM8jT2yNtmV7XzWfzaau93S3pSr5cEBRY3FvMDQzBtfpUgUGKTKCGq38BKH?cluster=devnet",
+            "https://explorer.solana.com/tx/3usrK75RR98tPFujgkQ8gEMM8mD6oAXn1Q5ZfmSTt7e1kQpV9wKBMFKgDLEyszwd6nsdRvDHJ2wBPVKBCZEEHkJn?cluster=devnet",
+            "https://explorer.solana.com/tx/5FQogw2mqFgCLFBD2eYZYXazqmzVUpUq4qjECHZB3wdQk3RJ8KgLaXx3LhPTGjCPezeNjc8222jwfpCYdRkTmNfS?cluster=devnet",
+            "https://explorer.solana.com/tx/5TPjwVzhatVfUWvdDPyHZFVqHV7Z37jiNiB7iw1195qJx2nXBEzj8QuPicjemkhBpfM5ve4NzmjWrScKZBe7jyCU?cluster=devnet",
+            "https://explorer.solana.com/tx/58de1pspxzqgnHeft2zN4h7XDZ1SujVsgNeK4c7kdJzKSeRXyvaEoVNwMS1VxeXgENx3g6kUjPkcym2b2BL2fGA6?cluster=devnet",
+            "https://explorer.solana.com/tx/FPGHdLrUFX2oCuirXjN1uY6CCidzEJ7Ja4NTLpe9cu25EnxpVyKXJAsnRA5r1MxkANKtNuwtdCf5eUkqfiw1cMG?cluster=devnet",
+            "https://explorer.solana.com/tx/226Vjjymrk5fTxzhTW4kUHqcCoNGa6Ff45Q6KRGMeVP6MPu8gnCusE2DeBhuQwZ5QhgZrUUHp9N3drecYppcDD41?cluster=devnet",
+            "https://explorer.solana.com/tx/bmh1kqwBTasqu9oeCfBa6EFoDcpXqEjP8LMWSwKAQQJ6y1Rm3XPQXmfLxhFnHRy3ZoyySHVocvXLnLXxLh1Awpa?cluster=devnet"
+          ]
+        }
+      },
+      "negative": [
+        {
+          "scenario": "Yield drops to zero",
+          "decision": "No harvest, no transaction: the check refused a 0 JitoSOL slice",
+          "tx": null,
+          "error": null
+        },
+        {
+          "scenario": "Available yield can't fund a complete week",
+          "decision": "The check refused it; then a deliberate attempt to fund week 1 with only the week's yield failed on chain and moved nothing",
+          "tx": "https://explorer.solana.com/tx/5kJ3SVLBRtRMp3UyQafzeQkrFTYfsQkhp9WPfdvw8bGD7rfMmEcdzrFc7nVNdSspVQvANeiNfQBuMDWm6UU45DQq?cluster=devnet",
+          "error": "Token program: insufficient funds (custom error 0x1, from the logs); the whole transaction failed"
+        },
+        {
+          "scenario": "Market conditions prevent acceptable execution",
+          "decision": "No transaction: Semester's rule refuses a sale losing more than 2%",
+          "tx": null,
+          "error": null
+        },
+        {
+          "scenario": "A harvest tries to fund a week that is already funded",
+          "decision": "Refused on chain: week 3 already belongs to the student",
+          "tx": "https://explorer.solana.com/tx/5k6mXvcQfQadDQFmuktRmojjmkZPgCe273LJi4QjtfoY77Rx2tUjc6kUeajKYc1fP6AfbKw1MhZwbxqhZMS8Bur2?cluster=devnet",
+          "error": "AlreadyFunded"
+        },
+        {
+          "scenario": "Principal value falls",
+          "decision": "No transaction: funded weeks are held as USDC in escrow, so a fall in SOL changes future harvests, not funded weeks",
+          "tx": null,
+          "error": null
+        }
+      ],
+      "fundedWeeksUnchangedAfterNegatives": true
+    },
+    "label": "devnet transaction (test USDC)",
+    "source": "results/devnet.json"
+  },
+  "pulseCashOut": {
+    "value": {
+      "id": "01a295f6-d06c-7cca-af3c-86cc60ba12a8",
+      "reference": "semester-a420bf625f225fee403a3e53375ba4e4",
+      "type": "offramp",
+      "status": "completed",
+      "rate": "1363.15",
+      "source": {
+        "currency": "USDC",
+        "network": "SOLANA",
+        "amount": "18.07"
+      },
+      "destination": {
+        "currency": "NGN",
+        "amount": "24632.12"
+      },
+      "credit": {
+        "address": "JVkBFVagvyst7Es2eJkue5fAEyTR5i3ketMFFQSGgLL",
+        "network": "SOLANA",
+        "transaction_hash": "fpWCWRzTjgegE5JLjziGm4Mbkn1mbzavniZZ98Xjb7zAj7ZTrYUYEgGNdC8cTEtUz2fBCBr1T8gxKDoL7RTj6hT",
+        "confirmed_at": "2026-12-21T00:18:32Z"
+      },
+      "created_at": "2026-12-21T00:18:30.143388Z",
+      "updated_at": "2026-12-21T00:19:17.650343Z",
+      "expires_at": "2026-12-21T00:48:30.147005Z",
+      "pulseVsCoinGeckoPct": -1.4,
+      "note": "Pulse's sandbox quoted 1363.15 NGN per USDC on 15 Dec and 21 Dec alike; treat it as a test rate, not a market rate. The UI sent 18.07 of 18.08 USDC (amount floored to cents)."
+    },
+    "label": "Pulse test environment (simulated deposit)",
+    "source": "results/cashout.json"
+  },
+  "originalSemester": {
+    "value": {
+      "checks15Dec": [
+        {
+          "token": "USDC",
+          "verdict": "accept",
+          "marketCostPct": 0,
+          "coinPage": false
+        },
+        {
+          "token": "SOL",
+          "verdict": "accept",
+          "marketCostPct": 0.264,
+          "coinPage": true
+        },
+        {
+          "token": "BONK",
+          "verdict": "accept",
+          "marketCostPct": 0.254,
+          "coinPage": true
+        },
+        {
+          "token": "JUP",
+          "verdict": "accept",
+          "marketCostPct": 0.624,
+          "coinPage": true
+        },
+        {
+          "token": "ANT",
+          "verdict": "accept",
+          "marketCostPct": 0.185,
+          "coinPage": false
+        },
+        {
+          "token": "Thingy-Bob",
+          "verdict": "refuse",
+          "marketCostPct": 0,
+          "coinPage": false
+        },
+        {
+          "token": "LEAVING",
+          "verdict": "refuse",
+          "marketCostPct": 0,
+          "coinPage": false
+        },
+        {
+          "token": "CHILL",
+          "verdict": "refuse",
+          "marketCostPct": 0,
+          "coinPage": false
+        },
+        {
+          "token": "ANTHRP",
+          "verdict": "accept",
+          "marketCostPct": 1.423,
+          "coinPage": true
+        },
+        {
+          "token": "RBLX",
+          "verdict": "accept",
+          "marketCostPct": 0.661,
+          "coinPage": true
+        },
+        {
+          "token": "COIN",
+          "verdict": "refuse",
+          "marketCostPct": 8.076,
+          "coinPage": true
+        }
+      ],
+      "pearl": {
+        "wanted": 5,
+        "weeks": 2,
+        "marketCostPct": 1.944,
+        "reasons": [
+          "Selling enough for 5 weeks would lose 2.4% of its value to a thin market.",
+          "2 week(s) cost 1.94%. The other 3 can be covered with another asset."
+        ],
+        "settledUsdc": 36.263418,
+        "tx": "https://explorer.solana.com/tx/2fufySSBr9a62bwqQFyQPvpVntXFeaRwZD2X7nCxx39N8WidoQWbxhhdwr5QXaG2q3i1EFc5gqBrn6kBEB8TN7Xb?cluster=devnet"
+      },
+      "streamflow": "0.2206 SOL (≈ $12.24) per stream on the mainnet fee table, not refunded: 123% overhead on a $10 week vs ≈ $0.02 with Semester Escrow (gates/streamflow-jupiter-gates.md)"
+    },
+    "label": "Semester hackathon evidence (devnet, live checks 15 Dec 2026)",
+    "source": "evidence/original/"
+  }
+}

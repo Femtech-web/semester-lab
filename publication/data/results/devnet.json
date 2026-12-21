@@ -1,0 +1,343 @@
+{
+  "at": "2026-12-21T00:08:32.525Z",
+  "label": "devnet transaction (test USDC); amounts come from live mainnet read or quote (not executed) and historical observation",
+  "program": "CrrpK5kqadSLkCbfasPjDAJfxFi4qvusedyLJd1hk63v",
+  "testUsdcMint": "DygebBdGQXxqkorLRXNtQrAQtM8w1LA6YR44EBM91bqs",
+  "weeklyUsdc": 18.082791,
+  "ngnPerUsdc": 1382.53,
+  "weekSecs": 604800,
+  "start": 1797812160,
+  "plans": {
+    "jitosolSingleHarvest": {
+      "story": "One year of realized JitoSOL yield on a hypothetical 100 SOL, priced now by Semester's CoinGecko + Jupiter check",
+      "name": "Ada",
+      "student": "Bip64gxAwgJEfQectHfN5sYhzLffY8wDgmUMV1WPxLMv",
+      "schedule": "7GMJUjHHHGCmaJ5JxFv2J6quaocFnXVHWYfpG1t7ZUv4",
+      "link": "https://semester-eta.vercel.app/s/7GMJUjHHHGCmaJ5JxFv2J6quaocFnXVHWYfpG1t7ZUv4?p=eyJ2IjoxLCJuYW1lIjoiQWRhIiwiY3VycmVuY3kiOiJuZ24iLCJ3ZWVrbHlMb2NhbCI6MjUwMDAsInJhdGUiOjEzODIuNTMsIndlZWtzIjoxNywic3RhcnQiOjE3OTc4MTIxNjAsIndlZWtTZWNzIjo2MDQ4MDB9",
+      "create": {
+        "sig": "SvKeVBLSV1qXuWpu2t3QDHF7yoqcupyMQVv5CvC7EN4fimDSrSJzpF9cUYuHDbPh6KYFRPazkNhEh5RLtFynHUU",
+        "explorer": "https://explorer.solana.com/tx/SvKeVBLSV1qXuWpu2t3QDHF7yoqcupyMQVv5CvC7EN4fimDSrSJzpF9cUYuHDbPh6KYFRPazkNhEh5RLtFynHUU?cluster=devnet",
+        "ok": true,
+        "error": null
+      },
+      "steps": [
+        {
+          "step": "harvest arrives in the donor's wallet (test USDC)",
+          "usdc": 307.91573,
+          "note": "guaranteed USDC for selling 3.959987426 JitoSOL (route Meteora > BisonFi, slot 483995279); not executed on mainnet",
+          "sig": "37htcPxPGrJdxYwAW8YjVe5YsJ3KHSc81bXf4qLDKLyc91Ni8Dio7Xu5MthHYcdC2Xo9t2g97LkfebNu1W4NVCjb",
+          "explorer": "https://explorer.solana.com/tx/37htcPxPGrJdxYwAW8YjVe5YsJ3KHSc81bXf4qLDKLyc91Ni8Dio7Xu5MthHYcdC2Xo9t2g97LkfebNu1W4NVCjb?cluster=devnet",
+          "ok": true,
+          "error": null
+        },
+        {
+          "step": "fund weeks 1\u201317",
+          "usdc": 307.407447,
+          "sig": "Na14PA9A2R5Kk1xTpmqW3Rw7d3x2Jbh2pT5Z5Xps2gzDDoJmLknSYGLQd1hRKA1vdkgEkdxC5bKdW716AjbPzBi",
+          "explorer": "https://explorer.solana.com/tx/Na14PA9A2R5Kk1xTpmqW3Rw7d3x2Jbh2pT5Z5Xps2gzDDoJmLknSYGLQd1hRKA1vdkgEkdxC5bKdW716AjbPzBi?cluster=devnet",
+          "ok": true,
+          "error": null
+        },
+        {
+          "step": "week 1 starts: paid to the student",
+          "sig": "2zFTCxdevhw1sb4NCjjx6MrVwZ6dy3NHD6AKpbM9QQ2Ur9RkahaFAWTEoh8L9xJwzXNYfvQ1BmpjxxBz5HpVkPh8",
+          "explorer": "https://explorer.solana.com/tx/2zFTCxdevhw1sb4NCjjx6MrVwZ6dy3NHD6AKpbM9QQ2Ur9RkahaFAWTEoh8L9xJwzXNYfvQ1BmpjxxBz5HpVkPh8?cluster=devnet",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "donor": "3Qnbtzv9ytpFxvrq5wnAMEpyBVpp254DqmiE7TnsQvZ1",
+      "donorLeftoverUsdc": 0.508283,
+      "after": {
+        "fundedMask": "11111111111111111",
+        "weeksFunded": 17,
+        "releasedMask": 0,
+        "totalFundedUsdc": 307.407447,
+        "vaultUsdc": 307.407447
+      },
+      "unaffected": {
+        "fundedMask": "11111111111111111",
+        "weeksFunded": 17,
+        "releasedMask": 0,
+        "totalFundedUsdc": 307.407447,
+        "vaultUsdc": 307.407447
+      },
+      "studentUsdc": 18.082791,
+      "afterRelease": {
+        "fundedMask": "11111111111111111",
+        "weeksFunded": 17,
+        "releasedMask": 1,
+        "totalFundedUsdc": 307.407447,
+        "vaultUsdc": 289.324656
+      }
+    },
+    "kaminoSingleHarvest": {
+      "story": "One year of realized Kamino USDC interest on a hypothetical $12,578 deposit (historical exchange rates)",
+      "name": "Chidi",
+      "student": "3MLQZr57CKJapcj6JLvQxkLLDUiQ2FVs3eyGqpiq7Jne",
+      "schedule": "Em9RQucvbDx9fdywinFeRPR975TfenakVQ23ML7ZMNQ4",
+      "link": "https://semester-eta.vercel.app/s/Em9RQucvbDx9fdywinFeRPR975TfenakVQ23ML7ZMNQ4?p=eyJ2IjoxLCJuYW1lIjoiQ2hpZGkiLCJjdXJyZW5jeSI6Im5nbiIsIndlZWtseUxvY2FsIjoyNTAwMCwicmF0ZSI6MTM4Mi41Mywid2Vla3MiOjE3LCJzdGFydCI6MTc5NzgxMjE2MCwid2Vla1NlY3MiOjYwNDgwMH0",
+      "create": {
+        "sig": "2uqXHtoz5irDDQR5gSQp2LcbduLj8LKaqUHXam5MuHRjXZkAo77oicc3hiLN1aAMchz7eZSzphWJ4QgSgPewUP23",
+        "explorer": "https://explorer.solana.com/tx/2uqXHtoz5irDDQR5gSQp2LcbduLj8LKaqUHXam5MuHRjXZkAo77oicc3hiLN1aAMchz7eZSzphWJ4QgSgPewUP23?cluster=devnet",
+        "ok": true,
+        "error": null
+      },
+      "steps": [
+        {
+          "step": "harvest arrives in the donor's wallet (test USDC)",
+          "usdc": 516.64931,
+          "note": "interest computed from Kamino's historical collateral exchange rate; no mainnet withdrawal",
+          "sig": "hoBV97c9n1zRBMT4M8p7SCeAvMBuG7d9dcEELPYSnPDnEDD4D2VgqqFmyWjydcsie8CbB4x8srEH6bQmZt6F3VA",
+          "explorer": "https://explorer.solana.com/tx/hoBV97c9n1zRBMT4M8p7SCeAvMBuG7d9dcEELPYSnPDnEDD4D2VgqqFmyWjydcsie8CbB4x8srEH6bQmZt6F3VA?cluster=devnet",
+          "ok": true,
+          "error": null
+        },
+        {
+          "step": "fund weeks 1\u201317",
+          "usdc": 307.407447,
+          "sig": "239HHVepf6e8YnugyAKbNYuP1YNemyqxGKSMVvHy44pMhF3w7AVefmkzeipmrgwiuQ6Tm1S1oGdhyJ6HbJ3cEVQm",
+          "explorer": "https://explorer.solana.com/tx/239HHVepf6e8YnugyAKbNYuP1YNemyqxGKSMVvHy44pMhF3w7AVefmkzeipmrgwiuQ6Tm1S1oGdhyJ6HbJ3cEVQm?cluster=devnet",
+          "ok": true,
+          "error": null
+        },
+        {
+          "step": "week 1 starts: paid to the student",
+          "sig": "2iUbzP6zjBEF1d7YrGWix8i6TDcWQBSnGWDEsURrvZy2MMUTdpy81yFeCs55P9DvuubchwUir6AgaCE3Sr24EZui",
+          "explorer": "https://explorer.solana.com/tx/2iUbzP6zjBEF1d7YrGWix8i6TDcWQBSnGWDEsURrvZy2MMUTdpy81yFeCs55P9DvuubchwUir6AgaCE3Sr24EZui?cluster=devnet",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "donor": "4hFmFER9FapAsfpqussm1puxe6uRGV2oCciWfLhZwYQo",
+      "donorLeftoverUsdc": 209.241863,
+      "after": {
+        "fundedMask": "11111111111111111",
+        "weeksFunded": 17,
+        "releasedMask": 0,
+        "totalFundedUsdc": 307.407447,
+        "vaultUsdc": 307.407447
+      },
+      "studentUsdc": 18.082791,
+      "afterRelease": {
+        "fundedMask": "11111111111111111",
+        "weeksFunded": 17,
+        "releasedMask": 1,
+        "totalFundedUsdc": 307.407447,
+        "vaultUsdc": 289.324656
+      }
+    },
+    "jitosolPayAsYouGoReplay": {
+      "story": "Replay: which weeks of a 17-week semester starting 2026-08-17 yield alone would have funded on time (historical JitoSOL harvests every Monday, no saving ahead)",
+      "name": "Tobi",
+      "student": "CPYUNbCSh14zxdMLrSyN8dVURokhucaZikQpmx1EGDod",
+      "schedule": "HdSu3xNVDjsZvu8yeQAdKAa4DgKGf8ZWt5JepCAhG3tS",
+      "link": "https://semester-eta.vercel.app/s/HdSu3xNVDjsZvu8yeQAdKAa4DgKGf8ZWt5JepCAhG3tS?p=eyJ2IjoxLCJuYW1lIjoiVG9iaSIsImN1cnJlbmN5IjoibmduIiwid2Vla2x5TG9jYWwiOjI1MDAwLCJyYXRlIjoxMzgyLjUzLCJ3ZWVrcyI6MTcsInN0YXJ0IjoxNzk3ODEyMTYwLCJ3ZWVrU2VjcyI6NjA0ODAwfQ",
+      "create": {
+        "sig": "uFyjdEdQZp3jXWHBrLcb2xTupx7peM8jT2yNtmV7XzWfzaau93S3pSr5cEBRY3FvMDQzBtfpUgUGKTKCGq38BKH",
+        "explorer": "https://explorer.solana.com/tx/uFyjdEdQZp3jXWHBrLcb2xTupx7peM8jT2yNtmV7XzWfzaau93S3pSr5cEBRY3FvMDQzBtfpUgUGKTKCGq38BKH?cluster=devnet",
+        "ok": true,
+        "error": null
+      },
+      "steps": [
+        {
+          "step": "harvest arrives in the donor's wallet (test USDC)",
+          "usdc": 126.579537,
+          "note": "7 of 17 weeks were funded before they started in the historical replay; amounts at today's weekly rate",
+          "sig": "3usrK75RR98tPFujgkQ8gEMM8mD6oAXn1Q5ZfmSTt7e1kQpV9wKBMFKgDLEyszwd6nsdRvDHJ2wBPVKBCZEEHkJn",
+          "explorer": "https://explorer.solana.com/tx/3usrK75RR98tPFujgkQ8gEMM8mD6oAXn1Q5ZfmSTt7e1kQpV9wKBMFKgDLEyszwd6nsdRvDHJ2wBPVKBCZEEHkJn?cluster=devnet",
+          "ok": true,
+          "error": null
+        },
+        {
+          "step": "fund week 3",
+          "usdc": 18.082791,
+          "sig": "5FQogw2mqFgCLFBD2eYZYXazqmzVUpUq4qjECHZB3wdQk3RJ8KgLaXx3LhPTGjCPezeNjc8222jwfpCYdRkTmNfS",
+          "explorer": "https://explorer.solana.com/tx/5FQogw2mqFgCLFBD2eYZYXazqmzVUpUq4qjECHZB3wdQk3RJ8KgLaXx3LhPTGjCPezeNjc8222jwfpCYdRkTmNfS?cluster=devnet",
+          "ok": true,
+          "error": null
+        },
+        {
+          "step": "fund week 5",
+          "usdc": 18.082791,
+          "sig": "5TPjwVzhatVfUWvdDPyHZFVqHV7Z37jiNiB7iw1195qJx2nXBEzj8QuPicjemkhBpfM5ve4NzmjWrScKZBe7jyCU",
+          "explorer": "https://explorer.solana.com/tx/5TPjwVzhatVfUWvdDPyHZFVqHV7Z37jiNiB7iw1195qJx2nXBEzj8QuPicjemkhBpfM5ve4NzmjWrScKZBe7jyCU?cluster=devnet",
+          "ok": true,
+          "error": null
+        },
+        {
+          "step": "fund weeks 7\u20138",
+          "usdc": 36.165582,
+          "sig": "58de1pspxzqgnHeft2zN4h7XDZ1SujVsgNeK4c7kdJzKSeRXyvaEoVNwMS1VxeXgENx3g6kUjPkcym2b2BL2fGA6",
+          "explorer": "https://explorer.solana.com/tx/58de1pspxzqgnHeft2zN4h7XDZ1SujVsgNeK4c7kdJzKSeRXyvaEoVNwMS1VxeXgENx3g6kUjPkcym2b2BL2fGA6?cluster=devnet",
+          "ok": true,
+          "error": null
+        },
+        {
+          "step": "fund week 10",
+          "usdc": 18.082791,
+          "sig": "FPGHdLrUFX2oCuirXjN1uY6CCidzEJ7Ja4NTLpe9cu25EnxpVyKXJAsnRA5r1MxkANKtNuwtdCf5eUkqfiw1cMG",
+          "explorer": "https://explorer.solana.com/tx/FPGHdLrUFX2oCuirXjN1uY6CCidzEJ7Ja4NTLpe9cu25EnxpVyKXJAsnRA5r1MxkANKtNuwtdCf5eUkqfiw1cMG?cluster=devnet",
+          "ok": true,
+          "error": null
+        },
+        {
+          "step": "fund week 12",
+          "usdc": 18.082791,
+          "sig": "226Vjjymrk5fTxzhTW4kUHqcCoNGa6Ff45Q6KRGMeVP6MPu8gnCusE2DeBhuQwZ5QhgZrUUHp9N3drecYppcDD41",
+          "explorer": "https://explorer.solana.com/tx/226Vjjymrk5fTxzhTW4kUHqcCoNGa6Ff45Q6KRGMeVP6MPu8gnCusE2DeBhuQwZ5QhgZrUUHp9N3drecYppcDD41?cluster=devnet",
+          "ok": true,
+          "error": null
+        },
+        {
+          "step": "fund week 15",
+          "usdc": 18.082791,
+          "sig": "bmh1kqwBTasqu9oeCfBa6EFoDcpXqEjP8LMWSwKAQQJ6y1Rm3XPQXmfLxhFnHRy3ZoyySHVocvXLnLXxLh1Awpa",
+          "explorer": "https://explorer.solana.com/tx/bmh1kqwBTasqu9oeCfBa6EFoDcpXqEjP8LMWSwKAQQJ6y1Rm3XPQXmfLxhFnHRy3ZoyySHVocvXLnLXxLh1Awpa?cluster=devnet",
+          "ok": true,
+          "error": null
+        }
+      ],
+      "donor": "3nP4jtqLrqJv7UBvj9MZsWeBVVbjuXGpyQw9BMuFzPiR",
+      "donorLeftoverUsdc": 0,
+      "after": {
+        "fundedMask": "00101011010100100",
+        "weeksFunded": 7,
+        "releasedMask": 0,
+        "totalFundedUsdc": 126.579537,
+        "vaultUsdc": 126.579537
+      }
+    }
+  },
+  "negative": [
+    {
+      "scenario": "Yield drops to zero",
+      "decision": "No harvest, no transaction: the check refused a 0 JitoSOL slice",
+      "check": [
+        "Your tokens are worth about $0.00; one week is $18.08."
+      ]
+    },
+    {
+      "scenario": "Available yield can't fund a complete week",
+      "decision": "The check refused it; then a deliberate attempt to fund week 1 with only the week's yield failed on chain and moved nothing",
+      "yieldUsdc": 6.893608,
+      "weekCostUsdc": 18.082791,
+      "mint": {
+        "sig": "5qjzjrfVLZd41c1reymWg6T5ENWnNUApUR6pMHgEFsQAfALTspjpZtJCGtZMkyptEdSztVWtPQjrjTcYuDr39dut",
+        "explorer": "https://explorer.solana.com/tx/5qjzjrfVLZd41c1reymWg6T5ENWnNUApUR6pMHgEFsQAfALTspjpZtJCGtZMkyptEdSztVWtPQjrjTcYuDr39dut?cluster=devnet",
+        "ok": true,
+        "error": null
+      },
+      "attempt": {
+        "sig": "5kJ3SVLBRtRMp3UyQafzeQkrFTYfsQkhp9WPfdvw8bGD7rfMmEcdzrFc7nVNdSspVQvANeiNfQBuMDWm6UU45DQq",
+        "explorer": "https://explorer.solana.com/tx/5kJ3SVLBRtRMp3UyQafzeQkrFTYfsQkhp9WPfdvw8bGD7rfMmEcdzrFc7nVNdSspVQvANeiNfQBuMDWm6UU45DQq?cluster=devnet",
+        "ok": false,
+        "error": "Token program: insufficient funds (custom error 0x1, from the logs); the whole transaction failed"
+      }
+    },
+    {
+      "scenario": "Market conditions prevent acceptable execution",
+      "decision": "No transaction: Semester's rule refuses a sale losing more than 2%",
+      "curve": [
+        {
+          "usd": 300,
+          "jitoSol": 3.837701632,
+          "outUsdc": 299.898719,
+          "marketCostPct": 0.034,
+          "route": "Meteora > BisonFi"
+        },
+        {
+          "usd": 3000,
+          "jitoSol": 38.377016321,
+          "outUsdc": 2999.2102,
+          "marketCostPct": 0.026,
+          "route": "Meteora DLMM > Scorch"
+        },
+        {
+          "usd": 30000,
+          "jitoSol": 383.770163214,
+          "outUsdc": 29989.696288,
+          "marketCostPct": 0.034,
+          "route": "Meteora DLMM > BisonFi"
+        },
+        {
+          "usd": 300000,
+          "jitoSol": 3837.701632147,
+          "outUsdc": 299523.005141,
+          "marketCostPct": 0.159,
+          "route": "Whirlpool > BisonFi > Whirlpool"
+        },
+        {
+          "usd": 1000000,
+          "jitoSol": 12792.338773823,
+          "outUsdc": 994511.207391,
+          "marketCostPct": 0.549,
+          "route": "Sanctum > WhaleStreet > Scorch"
+        },
+        {
+          "usd": 3000000,
+          "jitoSol": 38377.016321471,
+          "outUsdc": null,
+          "marketCostPct": null,
+          "route": null
+        },
+        {
+          "usd": 10000000,
+          "jitoSol": 127923.387738238,
+          "outUsdc": 519049.0614,
+          "marketCostPct": 94.81,
+          "route": "Meteora > Scorch"
+        }
+      ]
+    },
+    {
+      "scenario": "A harvest tries to fund a week that is already funded",
+      "decision": "Refused on chain: week 3 already belongs to the student",
+      "mint": {
+        "sig": "2QJLr8yjXzwZJ3M3pEHaP794DF9v78HMpUMy5ksCz4PaFc7vg7CsGrYDw9hz919xnpoSVgrz5aBr86T9XD8vz2dc",
+        "explorer": "https://explorer.solana.com/tx/2QJLr8yjXzwZJ3M3pEHaP794DF9v78HMpUMy5ksCz4PaFc7vg7CsGrYDw9hz919xnpoSVgrz5aBr86T9XD8vz2dc?cluster=devnet",
+        "ok": true,
+        "error": null
+      },
+      "attempt": {
+        "sig": "5k6mXvcQfQadDQFmuktRmojjmkZPgCe273LJi4QjtfoY77Rx2tUjc6kUeajKYc1fP6AfbKw1MhZwbxqhZMS8Bur2",
+        "explorer": "https://explorer.solana.com/tx/5k6mXvcQfQadDQFmuktRmojjmkZPgCe273LJi4QjtfoY77Rx2tUjc6kUeajKYc1fP6AfbKw1MhZwbxqhZMS8Bur2?cluster=devnet",
+        "ok": false,
+        "error": "AlreadyFunded"
+      }
+    },
+    {
+      "scenario": "Principal value falls",
+      "decision": "No transaction: funded weeks are held as USDC in escrow, so a fall in SOL changes future harvests, not funded weeks",
+      "solPrincipal": {
+        "peak": {
+          "date": "2026-01-15",
+          "usd": 14651.08
+        },
+        "trough": {
+          "date": "2026-12-17",
+          "usd": 5416.54
+        },
+        "drawdownPct": -63
+      }
+    }
+  ],
+  "negativeInvariant": {
+    "plan": "jitosolPayAsYouGoReplay",
+    "before": {
+      "fundedMask": "00101011010100100",
+      "weeksFunded": 7,
+      "releasedMask": 0,
+      "totalFundedUsdc": 126.579537,
+      "vaultUsdc": 126.579537
+    },
+    "after": {
+      "fundedMask": "00101011010100100",
+      "weeksFunded": 7,
+      "releasedMask": 0,
+      "totalFundedUsdc": 126.579537,
+      "vaultUsdc": 126.579537
+    },
+    "unchanged": true
+  }
+}

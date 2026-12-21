@@ -1,0 +1,12 @@
+token,note,marketCostPct,verdict
+"ANT","no CoinGecko coin page",0.185,"Accepted"
+"BONK","",0.254,"Accepted"
+"SOL","",0.264,"Accepted"
+"JUP","",0.624,"Accepted"
+"RBLX","",0.661,"Accepted"
+"ANTHRP","",1.423,"Accepted"
+"PEARL","no coin page · 5 weeks asked",2.4,"Reduced to 2 weeks (1.94%)"
+"COIN","listed coin, $67k reserves",8.076,"Refused"
+"Thingy-Bob","≈ $1,624 reserves","","Refused: no route"
+"LEAVING","≈ $1,245 reserves","","Refused: no route"
+"CHILL","≈ $1,394 reserves","","Refused: no route"

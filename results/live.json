@@ -1,0 +1,201 @@
+{
+  "at": "2026-12-21T00:07:03.292Z",
+  "label": "live mainnet read or quote (not executed); positions are hypothetical position",
+  "live": {
+    "jitoPool": {
+      "slot": 483995266,
+      "totalLamports": "9759358480975647",
+      "poolTokenSupply": "7405370302928657",
+      "lastUpdateEpoch": 1120,
+      "rate": 1.3178758227817509
+    },
+    "coingecko": {
+      "usdcNgn": 1382.53,
+      "usdcNgnUpdatedAt": 1797811616,
+      "jitoSolOnchainUsd": 78.17178841809873
+    },
+    "weeklyUsdcMicro": "18082791",
+    "weeklyUsdc": 18.082791
+  },
+  "singleHarvest": {
+    "formula": "slice = 100 / startRate \u2212 100 / liveRate (JitoSOL); principal left = 100 SOL at the live redemption rate",
+    "startRate": 1.250547553331048,
+    "startDate": "2025-12-21",
+    "liveRate": 1.3178758227817509,
+    "sharesAtStart": 79.96497193060179,
+    "sliceJitoSol": 4.085288677196601,
+    "sliceCoinGeckoUsd": 319.35432210066716,
+    "capacityWeeksAtCoinGeckoValue": 17.661,
+    "check": {
+      "verdict": "accept",
+      "weeks": 17,
+      "wantedWeeks": 17,
+      "inputAmountJitoSol": 3.959987426,
+      "guaranteedUsdc": 307.91573,
+      "expectedUsdc": 309.463045,
+      "coingeckoValueUsd": 309.5593,
+      "marketCostPct": 0.0311,
+      "route": "Meteora > BisonFi",
+      "quoteSlot": 483995279,
+      "reasons": [
+        "Selling it returns $309.46 against a CoinGecko value of $309.56: a 0.03% market cost."
+      ]
+    },
+    "reconciliation": {
+      "weeklyUsdc": 18.082791,
+      "weeksTimesWeekly": 307.407447,
+      "guaranteedUsdc": 307.91573,
+      "nextWeekWouldNeed": 325.490238,
+      "jitoSolSold": 3.959987426,
+      "jitoSolLeftWithDonor": 0.12530125119660118
+    }
+  },
+  "kaminoHarvest": {
+    "formula": "interest = usd0 \u00d7 (L_end / L_start \u2212 1), L = USDC per collateral token (historical, to 2026-12-20)",
+    "usd0": 12578.203025133216,
+    "interestUsdc": 516.6493103924977,
+    "capacityWeeks": 28.571,
+    "check": {
+      "verdict": "accept",
+      "weeks": 17,
+      "wantedWeeks": 17,
+      "inputAmountJitoSol": 0.307407447,
+      "guaranteedUsdc": 307.407447,
+      "expectedUsdc": 307.407447,
+      "coingeckoValueUsd": 307.4074,
+      "marketCostPct": 0,
+      "route": null,
+      "quoteSlot": null,
+      "reasons": [
+        "USDC goes straight in. No swap, no market cost."
+      ]
+    },
+    "leftoverUsdc": 209.2418633924977
+  },
+  "negative": {
+    "zeroYield": {
+      "secondReadSlot": 483995277,
+      "sameRate": true,
+      "sliceJitoSol": 0,
+      "check": {
+        "verdict": "refuse",
+        "weeks": 0,
+        "wantedWeeks": 1,
+        "inputAmountJitoSol": 0,
+        "guaranteedUsdc": 0,
+        "expectedUsdc": 0,
+        "coingeckoValueUsd": 0,
+        "marketCostPct": 0,
+        "route": null,
+        "quoteSlot": null,
+        "reasons": [
+          "Your tokens are worth about $0.00; one week is $18.08."
+        ]
+      },
+      "historicalUnchangedDays": {
+        "jitoRedemptionRateUnchangedDays": 127,
+        "threshold": "< 1 part per million day over day",
+        "of": 364,
+        "why": "the pool rate moves at epoch boundaries (about every 2 days), so a harvest inside one epoch realizes nothing"
+      }
+    },
+    "subWeek": {
+      "from": {
+        "date": "2026-12-13",
+        "rate": 1.316346
+      },
+      "to": {
+        "rate": 1.3178758227817509
+      },
+      "sliceJitoSol": 0.088185376,
+      "sliceUsd": 6.893608554242482,
+      "check": {
+        "verdict": "refuse",
+        "weeks": 0,
+        "wantedWeeks": 1,
+        "inputAmountJitoSol": 0,
+        "guaranteedUsdc": 0,
+        "expectedUsdc": 0,
+        "coingeckoValueUsd": 0,
+        "marketCostPct": 0,
+        "route": null,
+        "quoteSlot": null,
+        "reasons": [
+          "Your tokens are worth about $6.89; one week is $18.08."
+        ]
+      }
+    },
+    "execution": {
+      "rule": "Semester reduces or refuses a sale that loses more than 2% against CoinGecko's price",
+      "curve": [
+        {
+          "usd": 300,
+          "jitoSol": 3.837701632,
+          "outUsdc": 299.898719,
+          "marketCostPct": 0.034,
+          "route": "Meteora > BisonFi"
+        },
+        {
+          "usd": 3000,
+          "jitoSol": 38.377016321,
+          "outUsdc": 2999.2102,
+          "marketCostPct": 0.026,
+          "route": "Meteora DLMM > Scorch"
+        },
+        {
+          "usd": 30000,
+          "jitoSol": 383.770163214,
+          "outUsdc": 29989.696288,
+          "marketCostPct": 0.034,
+          "route": "Meteora DLMM > BisonFi"
+        },
+        {
+          "usd": 300000,
+          "jitoSol": 3837.701632147,
+          "outUsdc": 299523.005141,
+          "marketCostPct": 0.159,
+          "route": "Whirlpool > BisonFi > Whirlpool"
+        },
+        {
+          "usd": 1000000,
+          "jitoSol": 12792.338773823,
+          "outUsdc": 994511.207391,
+          "marketCostPct": 0.549,
+          "route": "Sanctum > WhaleStreet > Scorch"
+        },
+        {
+          "usd": 3000000,
+          "jitoSol": 38377.016321471,
+          "outUsdc": null,
+          "marketCostPct": null,
+          "route": null
+        },
+        {
+          "usd": 10000000,
+          "jitoSol": 127923.387738238,
+          "outUsdc": 519049.0614,
+          "marketCostPct": 94.81,
+          "route": "Meteora > Scorch"
+        }
+      ],
+      "firstSizeOverLimitUsd": 10000000
+    },
+    "principalFalls": {
+      "peak": {
+        "date": "2026-01-15",
+        "usd": 14651.08
+      },
+      "trough": {
+        "date": "2026-12-17",
+        "usd": 5416.54
+      },
+      "drawdownPct": -63
+    }
+  },
+  "marketVsRedemptionNow": {
+    "jupiterSolFor1JitoSol": 1.316646406,
+    "redemptionRate": 1.3178758227817509,
+    "pct": -0.093,
+    "route": "Meteora"
+  }
+}

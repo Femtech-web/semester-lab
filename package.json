@@ -1,0 +1,24 @@
+{
+  "name": "semester-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Can yield from crypto assets pay a student's weekly allowance? Historical data, live checks and devnet escrow evidence for Semester.",
+  "license": "MIT",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "verify:devnet": "node --import tsx src/08-verify-devnet.ts",
+    "fetch": "node --env-file=.env --import tsx src/01-fetch.ts",
+    "analyze": "node --import tsx src/02-analyze.ts",
+    "compare": "node --import tsx src/10-compare.ts",
+    "charts": "node --import tsx src/05-charts.ts",
+    "live": "node --env-file=.env --import tsx src/03-live.ts"
+  },
+  "dependencies": {
+    "@solana/spl-token": "0.4.15",
+    "@solana/web3.js": "1.99.0"
+  },
+  "devDependencies": {
+    "tsx": "4.23.16"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "at": "2026-12-21T00:26:06.127Z",
+  "epoch": 1120,
+  "label": "live mainnet read",
+  "rule": "Withdraw from an active stake account is limited to lamports − delegated stake − rent reserve (stake program process_withdraw)",
+  "accounts": [
+    {
+      "stake": "5J574PrxGzUv6eEprDgTsDiwVZrNuVGTfqxN1YKoPX1Y",
+      "lastEpochRewardSol": 2.812846401,
+      "withdrawableWithoutUnstakingSol": 0.066836938,
+      "delegatedSol": 22066.848161252
+    },
+    {
+      "stake": "8chsKgjQKeG4gNWHR2YSPamNks5sxZAzmByG3aJXZ3tW",
+      "lastEpochRewardSol": 3.02521231,
+      "withdrawableWithoutUnstakingSol": 0.035046494,
+      "delegatedSol": 22232.133535576
+    }
+  ]
+}

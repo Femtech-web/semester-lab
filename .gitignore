@@ -1,0 +1,29 @@
+# dependencies
+node_modules/
+
+# credentials and keys: never commit
+.env
+.env.*
+!.env.example
+.secrets/
+*.pem
+*.key
+*keypair*.json
+id.json
+
+# third-party API data: fetched locally by src/01-fetch.ts, not redistributable (see DATA_POLICY.md)
+data/raw/
+results/historical.json
+results/daily.csv
+results/harvest-*.csv
+charts/data/1-monthly-funding-capacity.csv
+charts/data/2-principal-value.csv
+charts/data/4a-market-vs-redemption-rate.csv
+charts/data/4b-gap-from-redemption.csv
+
+# generated previews
+charts/index.html
+
+# local noise
+.DS_Store
+*.log

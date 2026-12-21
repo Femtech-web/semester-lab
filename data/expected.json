@@ -1,0 +1,93 @@
+{
+  "about": "SHA-256 of the files src/02-analyze.ts produced from the inputs frozen on 2026-12-21 00:05 UTC. Re-fetch the inputs (src/01-fetch.ts), rerun 02, then compare with src/10-compare.ts.",
+  "sha256": {
+    "results/historical.json": "60d1294ce71684ab86d01d7703e14463eab0afdecdcefc984c5080b29a747dc3",
+    "results/daily.csv": "7ffeb0e7dca7018c54ed544c2942e1192bf8402e6457a736d573c1fec3947896",
+    "results/harvest-monthly-jitosol.csv": "abc90b0dfa61652f04b48d421c795764b62b7a7a1c419a11940ec00954157faa",
+    "results/harvest-monthly-kamino.csv": "08dc748eabc8dc3da735b241dc6ec13ae43d6cb004f170220e5be51ca617db9c",
+    "results/harvest-quarterly-jitosol.csv": "b5b84b88aab5966638bcf5ed60e78fa13baf06b5a155d6e94f24b873f76ba939",
+    "results/harvest-quarterly-kamino.csv": "e41ea1e8acad5b1c126b755b97054950f789603a57fac525c8353d2791c8f5f1",
+    "results/harvest-single-jitosol.csv": "24a28129e2c84f963968e6eeb3348275c8d4cd46059126ee0f3c0e82be524a5a",
+    "results/harvest-single-kamino.csv": "22160d0f4bfc1d42e100ebab994bc8f0c8c2df022ceb695aff39d5a08fccbda0",
+    "results/harvest-weekly-jitosol.csv": "8446d54d8df8399628ef33af13f21c6562bc1151b27c5be179bed6d57de4aa53",
+    "results/harvest-weekly-kamino.csv": "d1d7879bf7df5fb0129cea662a11f914fad4067c52739c42ec56a96cd6af9631"
+  },
+  "keyFigures": {
+    "jitoRedemptionRate": {
+      "start": 1.250547553331048,
+      "end": 1.3176878109809878,
+      "growthInSolPct": 5.37,
+      "daysItFell": 0,
+      "daysUnchanged": 127
+    },
+    "kaminoUsdcReserve": {
+      "usdcPerTokenStart": 1.1679903849138311,
+      "usdcPerTokenEnd": 1.2159655547934258,
+      "growthInUsdcPct": 4.11,
+      "supplyApyRangePct": {
+        "min": 1.16,
+        "max": 23.009,
+        "daysBelow1Pct": 0
+      }
+    },
+    "weeksFundedInAYear": {
+      "weekly": {
+        "jitosolCapacity": 25.79,
+        "jitosolCompleteWeeks": 25,
+        "kaminoCapacity": 27.57,
+        "kaminoCompleteWeeks": 27
+      },
+      "monthly": {
+        "jitosolCapacity": 25.49,
+        "jitosolCompleteWeeks": 25,
+        "kaminoCapacity": 27.66,
+        "kaminoCompleteWeeks": 27
+      },
+      "quarterly": {
+        "jitosolCapacity": 24.26,
+        "jitosolCompleteWeeks": 24,
+        "kaminoCapacity": 27.76,
+        "kaminoCompleteWeeks": 27
+      },
+      "single": {
+        "jitosolCapacity": 17.77,
+        "jitosolCompleteWeeks": 17,
+        "kaminoCapacity": 28.46,
+        "kaminoCompleteWeeks": 28
+      }
+    },
+    "monthlyRangeWeeks": {
+      "jitosol": [
+        0.909,
+        3.267
+      ],
+      "kamino": [
+        0.566,
+        3.292
+      ]
+    },
+    "semesterOnTime": {
+      "jitosol": {
+        "payAsYouGo": [
+          "Semester 1: 9/17",
+          "Semester 2: 7/17"
+        ],
+        "saveAhead": [
+          "Semester 1: 11/17",
+          "Semester 2: 14/17"
+        ]
+      },
+      "kamino": {
+        "payAsYouGo": [
+          "Semester 1: 6/17",
+          "Semester 2: 10/17"
+        ],
+        "saveAhead": [
+          "Semester 1: 7/17",
+          "Semester 2: 17/17"
+        ]
+      }
+    }
+  },
+  "knownRevision": "Kamino's API revised its 2026-12-20 point after the original fetch (exchangeRate 0.82239171665506998996 \u2192 0.82238954333468414608, a later fetch). Kamino-derived outputs then differ slightly (interest 516.65 \u2192 516.68 USDC; quarterly 27.76 \u2192 27.77 weeks); JitoSOL/CoinGecko outputs remain byte-identical."
+}

@@ -1,0 +1,143 @@
+{
+  "at": "2026-12-21T00:38:23.987Z",
+  "label": "devnet read-back, no keys used",
+  "passed": 27,
+  "of": 27,
+  "checks": [
+    {
+      "check": "jitosolSingleHarvest: funded weeks match the record",
+      "ok": true,
+      "detail": "11111111111111111 (17 of 17)"
+    },
+    {
+      "check": "jitosolSingleHarvest: weekly amount",
+      "ok": true,
+      "detail": "18.082791 USDC"
+    },
+    {
+      "check": "jitosolSingleHarvest: vault holds exactly the funded, unpaid weeks",
+      "ok": true,
+      "detail": "vault 289.324656 = funded 307.407447 − paid 18.082791"
+    },
+    {
+      "check": "jitosolSingleHarvest: create succeeded",
+      "ok": true,
+      "detail": "SvKeVBLSV1qX…"
+    },
+    {
+      "check": "jitosolSingleHarvest: harvest arrives in the donor's wallet (test USDC) succeeded",
+      "ok": true,
+      "detail": "37htcPxPGrJd…"
+    },
+    {
+      "check": "jitosolSingleHarvest: fund weeks 1–17 succeeded",
+      "ok": true,
+      "detail": "Na14PA9A2R5K…"
+    },
+    {
+      "check": "jitosolSingleHarvest: week 1 starts: paid to the student succeeded",
+      "ok": true,
+      "detail": "2zFTCxdevhw1…"
+    },
+    {
+      "check": "kaminoSingleHarvest: funded weeks match the record",
+      "ok": true,
+      "detail": "11111111111111111 (17 of 17)"
+    },
+    {
+      "check": "kaminoSingleHarvest: weekly amount",
+      "ok": true,
+      "detail": "18.082791 USDC"
+    },
+    {
+      "check": "kaminoSingleHarvest: vault holds exactly the funded, unpaid weeks",
+      "ok": true,
+      "detail": "vault 289.324656 = funded 307.407447 − paid 18.082791"
+    },
+    {
+      "check": "kaminoSingleHarvest: create succeeded",
+      "ok": true,
+      "detail": "2uqXHtoz5irD…"
+    },
+    {
+      "check": "kaminoSingleHarvest: harvest arrives in the donor's wallet (test USDC) succeeded",
+      "ok": true,
+      "detail": "hoBV97c9n1zR…"
+    },
+    {
+      "check": "kaminoSingleHarvest: fund weeks 1–17 succeeded",
+      "ok": true,
+      "detail": "239HHVepf6e8…"
+    },
+    {
+      "check": "kaminoSingleHarvest: week 1 starts: paid to the student succeeded",
+      "ok": true,
+      "detail": "2iUbzP6zjBEF…"
+    },
+    {
+      "check": "jitosolPayAsYouGoReplay: funded weeks match the record",
+      "ok": true,
+      "detail": "00101011010100100 (7 of 17)"
+    },
+    {
+      "check": "jitosolPayAsYouGoReplay: weekly amount",
+      "ok": true,
+      "detail": "18.082791 USDC"
+    },
+    {
+      "check": "jitosolPayAsYouGoReplay: vault holds exactly the funded, unpaid weeks",
+      "ok": true,
+      "detail": "vault 126.579537 = funded 126.579537 − paid 0"
+    },
+    {
+      "check": "jitosolPayAsYouGoReplay: create succeeded",
+      "ok": true,
+      "detail": "uFyjdEdQZp3j…"
+    },
+    {
+      "check": "jitosolPayAsYouGoReplay: harvest arrives in the donor's wallet (test USDC) succeeded",
+      "ok": true,
+      "detail": "3usrK75RR98t…"
+    },
+    {
+      "check": "jitosolPayAsYouGoReplay: fund week 3 succeeded",
+      "ok": true,
+      "detail": "5FQogw2mqFgC…"
+    },
+    {
+      "check": "jitosolPayAsYouGoReplay: fund week 5 succeeded",
+      "ok": true,
+      "detail": "5TPjwVzhatVf…"
+    },
+    {
+      "check": "jitosolPayAsYouGoReplay: fund weeks 7–8 succeeded",
+      "ok": true,
+      "detail": "58de1pspxzqg…"
+    },
+    {
+      "check": "jitosolPayAsYouGoReplay: fund week 10 succeeded",
+      "ok": true,
+      "detail": "FPGHdLrUFX2o…"
+    },
+    {
+      "check": "jitosolPayAsYouGoReplay: fund week 12 succeeded",
+      "ok": true,
+      "detail": "226Vjjymrk5f…"
+    },
+    {
+      "check": "jitosolPayAsYouGoReplay: fund week 15 succeeded",
+      "ok": true,
+      "detail": "bmh1kqwBTasq…"
+    },
+    {
+      "check": "negative: Available yield can't fund a complete week failed on chain",
+      "ok": true,
+      "detail": "insufficient funds"
+    },
+    {
+      "check": "negative: A harvest tries to fund a week that is already funded failed on chain",
+      "ok": true,
+      "detail": "AlreadyFunded"
+    }
+  ]
+}

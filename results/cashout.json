@@ -1,0 +1,38 @@
+{
+  "label": "Pulse test environment (simulated deposit); no bank was paid, no token was sent",
+  "at": "2026-12-21T00:18Z",
+  "flow": "Ada's devnet week-1 payout (18.082791 test USDC) -> production app /api/cashout -> Pulse test environment",
+  "student": "Bip64gxAwgJEfQectHfN5sYhzLffY8wDgmUMV1WPxLMv",
+  "plan": "7GMJUjHHHGCmaJ5JxFv2J6quaocFnXVHWYfpG1t7ZUv4",
+  "weekOnePayoutTx": "https://explorer.solana.com/tx/2zFTCxdevhw1sb4NCjjx6MrVwZ6dy3NHD6AKpbM9QQ2Ur9RkahaFAWTEoh8L9xJwzXNYfvQ1BmpjxxBz5HpVkPh8?cluster=devnet",
+  "coingeckoNgnPerUsdcAtQuote": 1382.53,
+  "pulseRate": "1363.15",
+  "pulseVsCoinGeckoPct": -1.4,
+  "note": "Pulse's sandbox quoted 1363.15 NGN per USDC on 15 Dec and 21 Dec alike; treat it as a test rate, not a market rate. The UI sent 18.07 of 18.08 USDC (amount floored to cents).",
+  "order": {
+    "id": "01a295f6-d06c-7cca-af3c-86cc60ba12a8",
+    "reference": "semester-a420bf625f225fee403a3e53375ba4e4",
+    "type": "offramp",
+    "status": "completed",
+    "rate": "1363.15",
+    "source": {
+      "currency": "USDC",
+      "network": "SOLANA",
+      "amount": "18.07"
+    },
+    "destination": {
+      "currency": "NGN",
+      "amount": "24632.12"
+    },
+    "credit": {
+      "address": "JVkBFVagvyst7Es2eJkue5fAEyTR5i3ketMFFQSGgLL",
+      "network": "SOLANA",
+      "transaction_hash": "fpWCWRzTjgegE5JLjziGm4Mbkn1mbzavniZZ98Xjb7zAj7ZTrYUYEgGNdC8cTEtUz2fBCBr1T8gxKDoL7RTj6hT",
+      "confirmed_at": "2026-12-21T00:18:32Z"
+    },
+    "created_at": "2026-12-21T00:18:30.143388Z",
+    "updated_at": "2026-12-21T00:19:17.650343Z",
+    "expires_at": "2026-12-21T00:48:30.147005Z"
+  },
+  "earlierRuns": "docs/results/cashout-sandbox.log in the Semester repo: a completed order (account 1111111111) and a bank-rejected one (2222222222) on 15 Dec"
+}
